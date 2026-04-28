@@ -1,0 +1,91 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Course {
+  id          String     @id
+  title       String
+  description String
+  status      String
+  version     Int
+  categories  Category[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model AgeTier {
+  id           String  @id
+  label        String
+  rangeLabel   String
+  description  String
+  color        String
+  icon         String?
+  imageAssetId String?
+  parentMode   Boolean @default(false)
+  minAgeMonths Int?
+  maxAgeMonths Int?
+}
+
+model Category {
+  id           String   @id
+  courseId     String
+  course       Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  title        String
+  description  String
+  color        String
+  imageAssetId String?
+  emojiFallback String?
+  order        Int
+  modules      Module[]
+}
+
+model Module {
+  id            String     @id
+  categoryId    String
+  category      Category   @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  title         String
+  description   String
+  color         String
+  ageTierIdsJson String?
+  imageAssetId  String?
+  emojiFallback String?
+  order         Int
+  activities    Activity[]
+}
+
+model Activity {
+  id            String @id
+  moduleId      String
+  module        Module @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  type          String
+  title         String
+  description   String
+  color         String
+  imageAssetId  String?
+  emojiFallback String?
+  order         Int
+  contentJson   String
+}
+
+model Asset {
+  id            String @id
+  kind          String
+  label         String
+  localPath     String
+  remoteUrl     String?
+  checksum      String?
+  version       Int
+  emojiFallback String?
+}
+
+model CatalogSnapshot {
+  id           String   @id
+  version      Int
+  publishedAt  DateTime
+  snapshotJson String
+  createdAt    DateTime @default(now())
+}

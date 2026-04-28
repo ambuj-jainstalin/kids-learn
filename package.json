@@ -1,0 +1,42 @@
+{
+  "name": "kidz-learn-production",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev -w @kidz-learn/api\" \"npm run dev -w @kidz-learn/web\" \"npm run dev -w @kidz-learn/admin\"",
+    "dev:web": "npm run dev -w @kidz-learn/web",
+    "dev:admin": "npm run dev -w @kidz-learn/admin",
+    "dev:api": "npm run dev -w @kidz-learn/api",
+    "build": "npm run build -ws --if-present",
+    "typecheck": "npm run typecheck -ws --if-present",
+    "db:push": "prisma db push",
+    "seed": "tsx prisma/seed.ts",
+    "verify": "npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@prisma/adapter-better-sqlite3": "^7.8.0",
+    "@prisma/client": "^7.8.0",
+    "better-sqlite3": "^12.9.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^9.2.1",
+    "prisma": "^7.8.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.10"
+  }
+}
